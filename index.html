@@ -1,180 +1,43 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shoply | Your World, Your Store</title>
-
-<!-- Google Fonts -->
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-
+<title>Shoply</title>
 <style>
-  :root {
-    --primary:#0d6efd;
-    --secondary:#198754;
-    --accent:#ffc107;
-    --text:#222;
-    --bg:#f8f9fa;
-    --white:#fff;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif;}
-  body{background:var(--bg);color:var(--text);}
-  
-  /* Header */
-  header {
-    background:var(--white);
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:10px 20px;
-    box-shadow:0 2px 10px rgba(0,0,0,0.08);
-    position:sticky;
-    top:0;
-    z-index:1000;
-  }
-  .logo {
-    display:flex;
-    align-items:center;
-    gap:10px;
-  }
-  .logo img {height:50px;}
-  .logo h1 {font-size:1.5rem;color:var(--primary);}
-  nav a {
-    margin:0 10px;
-    text-decoration:none;
-    color:var(--text);
-    font-weight:600;
-    transition:color 0.2s;
-  }
-  nav a:hover{color:var(--primary);}
-  #languageSelect {
-    padding:5px;
-    border:1px solid #ccc;
-    border-radius:5px;
-    background:var(--white);
-  }
-
-  /* Hero */
-  #hero {
-    background:linear-gradient(135deg,var(--primary),#39d98a);
-    color:var(--white);
-    text-align:center;
-    padding:50px 20px;
-  }
-  #hero h1{font-size:2rem;margin-bottom:10px;}
-  #hero p{font-size:1.2rem;}
-
-  /* Search Bar */
-  #searchBar {
-    text-align:center;
-    margin:20px 0;
-  }
-  #searchInput {
-    padding:10px;
-    width:80%;
-    max-width:400px;
-    border-radius:30px;
-    border:1px solid #ccc;
-    outline:none;
-  }
-
-  /* Product Grid */
-  .products {
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:20px;
-    padding:20px;
-  }
-  .product {
-    background:var(--white);
-    padding:15px;
-    border-radius:15px;
-    text-align:center;
-    box-shadow:0 2px 8px rgba(0,0,0,0.08);
-    transition:transform 0.2s;
-  }
-  .product:hover {transform:translateY(-5px);}
-  .product img {width:100%;height:160px;object-fit:contain;margin-bottom:10px;}
-  .product h3{font-size:1rem;margin-bottom:5px;}
-  .product p{font-size:0.9rem;color:#555;margin-bottom:10px;}
-  .product button{
-    padding:8px 12px;
-    background:var(--primary);
-    color:var(--white);
-    border:none;
-    border-radius:5px;
-    cursor:pointer;
-    transition:background 0.2s;
-  }
-  .product button:hover{background:#084298;}
-
-  /* Cart Button */
-  #cartButton {
-    position:fixed;
-    bottom:20px;
-    left:20px;
-    background:var(--accent);
-    color:var(--text);
-    padding:12px 16px;
-    border:none;
-    border-radius:50px;
-    font-weight:600;
-    cursor:pointer;
-    box-shadow:0 2px 8px rgba(0,0,0,0.15);
-    z-index:1100;
-  }
-
-  /* Modal & Checkout */
-  .modal {
-    display:none;
-    position:fixed;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
-    background:var(--white);
-    width:90%;
-    max-width:400px;
-    border-radius:15px;
-    box-shadow:0 2px 15px rgba(0,0,0,0.3);
-    padding:20px;
-    z-index:1200;
-  }
-  .modal h3{text-align:center;margin-bottom:15px;}
-  .cart-item{display:flex;justify-content:space-between;margin-bottom:10px;}
-  .cart-item button{padding:2px 6px;border:none;background:#ddd;border-radius:5px;cursor:pointer;}
-  .checkout-input{width:100%;padding:8px;margin:5px 0;border:1px solid #ccc;border-radius:5px;}
-
-  /* Toast */
-  .toast {
-    position:fixed;
-    bottom:20px;
-    right:20px;
-    background:var(--secondary);
-    color:var(--white);
-    padding:10px 15px;
-    border-radius:5px;
-    display:none;
-    z-index:1300;
-  }
-
-  /* Footer */
-  footer {
-    text-align:center;
-    background:var(--primary);
-    color:var(--white);
-    padding:15px;
-    margin-top:20px;
-  }
-
+  body {font-family: 'Segoe UI', Tahoma, sans-serif; margin:0; padding:0; background:#f8f9fa; direction: rtl;}
+  header {background:#0d6efd; color:#fff; padding:10px 20px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+  header img {height:50px;}
+  header nav a {color:#fff; margin:0 10px; text-decoration:none; font-weight:bold;}
+  header nav a:hover {text-decoration:underline;}
+  #languageSelect {padding:5px; border-radius:5px; border:none;}
+  #hero {padding:50px 20px; text-align:center; background:#e9f5ec;}
+  #hero h1 {font-size:2.2em; margin-bottom:10px; color:#0d6efd;}
+  #hero p {font-size:1.2em; color:#444;}
+  #searchBar {text-align:center; margin:20px;}
+  #searchInput {padding:10px; width:80%; max-width:400px; border:1px solid #ccc; border-radius:10px;}
+  .products {display:flex; flex-wrap:wrap; justify-content:center; gap:20px; padding:20px;}
+  .product {background:#fff; padding:15px; width:220px; text-align:center; border-radius:15px; box-shadow:0 3px 8px rgba(0,0,0,0.1); transition:transform 0.2s;}
+  .product:hover {transform:scale(1.03);}
+  .product img {width:100%; height:200px; object-fit:cover; border-radius:10px;}
+  .product h3 {margin:10px 0 5px; color:#0d6efd;}
+  .product p {font-size:0.9em; color:#555;}
+  .product button {padding:8px 10px; margin-top:10px; background:#0d6efd; color:#fff; border:none; border-radius:5px; cursor:pointer; transition:background 0.3s;}
+  .product button:hover {background:#084298;}
+  #cartButton {position:fixed; top:20px; left:20px; padding:10px 15px; background:#ffc107; border:none; border-radius:5px; cursor:pointer; z-index:1001; box-shadow:0 2px 5px rgba(0,0,0,0.2);}
+  #cartModal, #checkoutForm {display:none; position:fixed; top:20%; left:50%; transform:translateX(-50%); background:#fff; padding:20px; border:1px solid #ccc; z-index:1000; width:90%; max-width:400px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.3);}
+  .cart-item {display:flex; justify-content:space-between; margin-bottom:10px;}
+  .cart-item button {margin:0 3px; padding:2px 6px; cursor:pointer;}
+  #checkoutForm input, #checkoutForm select {width:100%; padding:8px; margin:5px 0; border-radius:5px; border:1px solid #ccc;}
+  #checkoutForm button {width:100%; padding:10px; background:#198754; color:#fff; border:none; border-radius:5px; cursor:pointer; margin-top:10px;}
+  footer {text-align:center; padding:20px; background:#0d6efd; color:#fff; margin-top:20px;}
+  .toast {position:fixed; bottom:20px; right:20px; background:#198754; color:#fff; padding:10px 15px; border-radius:5px; display:none; z-index:1002;}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">
-    <img src="shoply-logo.png" alt="Shoply Logo">
-    <h1>SHOPLY</h1>
-  </div>
+  <img src="https://i.ibb.co/nC8JgYp/shoply-logo.png" alt="Shoply Logo">
   <nav>
     <a href="#" data-key="home">الرئيسية</a>
     <a href="#" data-key="products">منتجات</a>
@@ -194,62 +57,68 @@
 </div>
 
 <div id="searchBar">
-  <input type="text" id="searchInput" placeholder="🔍 ابحث عن منتج...">
+  <input type="text" id="searchInput" placeholder="ابحث عن منتج...">
 </div>
 
+<button id="cartButton">🛒 عربة التسوق (0)</button>
+
 <section class="products">
-  <div class="product" data-name="Product 1" data-price="100">
-    <img src="images/product1.png" alt="منتج 1">
-    <h3 class="product-title" data-ar="منتج 1" data-fr="Produit 1" data-en="Product 1">منتج 1</h3>
-    <p class="product-desc" data-ar="وصف قصير للمنتج." data-fr="Description courte." data-en="Short description.">وصف قصير للمنتج.</p>
-    <button onclick="addToCart('Product 1',100)">أضف إلى العربة</button>
+  <div class="product" data-name="Laptop" data-price="800">
+    <img src="https://source.unsplash.com/400x300/?laptop" alt="Laptop" loading="lazy">
+    <h3 class="product-title" data-ar="حاسوب محمول" data-fr="Ordinateur Portable" data-en="Laptop">حاسوب محمول</h3>
+    <p class="product-desc" data-ar="حاسوب محمول عالي الجودة." data-fr="Ordinateur portable de haute qualité." data-en="High quality laptop.">حاسوب محمول عالي الجودة.</p>
+    <button onclick="addToCart('Laptop',800)">أضف إلى العربة</button>
   </div>
-  <div class="product" data-name="Product 2" data-price="150">
-    <img src="images/product2.png" alt="منتج 2">
-    <h3 class="product-title" data-ar="منتج 2" data-fr="Produit 2" data-en="Product 2">منتج 2</h3>
-    <p class="product-desc" data-ar="وصف قصير للمنتج." data-fr="Description courte." data-en="Short description.">وصف قصير للمنتج.</p>
-    <button onclick="addToCart('Product 2',150)">أضف إلى العربة</button>
+  <div class="product" data-name="Headphones" data-price="150">
+    <img src="https://source.unsplash.com/400x300/?headphones" alt="Headphones" loading="lazy">
+    <h3 class="product-title" data-ar="سماعات" data-fr="Casque" data-en="Headphones">سماعات</h3>
+    <p class="product-desc" data-ar="سماعات بجودة صوت ممتازة." data-fr="Casque avec une excellente qualité sonore." data-en="High quality headphones.">سماعات بجودة صوت ممتازة.</p>
+    <button onclick="addToCart('Headphones',150)">أضف إلى العربة</button>
+  </div>
+  <div class="product" data-name="Smartphone" data-price="600">
+    <img src="https://source.unsplash.com/400x300/?smartphone" alt="Smartphone" loading="lazy">
+    <h3 class="product-title" data-ar="هاتف ذكي" data-fr="Smartphone" data-en="Smartphone">هاتف ذكي</h3>
+    <p class="product-desc" data-ar="هاتف ذكي بتقنية حديثة." data-fr="Smartphone avec technologie avancée." data-en="Latest smartphone technology.">هاتف ذكي بتقنية حديثة.</p>
+    <button onclick="addToCart('Smartphone',600)">أضف إلى العربة</button>
   </div>
 </section>
 
-<button id="cartButton">🛒 (0)</button>
-
-<div id="cartModal" class="modal">
-  <h3>🛒 عربة التسوق</h3>
+<div id="cartModal">
+  <h3>عربة التسوق</h3>
   <div id="cartItems"></div>
   <div id="cartTotal">المجموع: 0 درهم</div>
   <button onclick="proceedToCheckout()">المتابعة للدفع</button>
 </div>
 
-<div id="checkoutForm" class="modal">
-  <h3>💳 الدفع</h3>
+<div id="checkoutForm">
+  <h3>صفحة الدفع</h3>
   <div id="checkoutItems"></div>
   <p id="checkoutTotal">المجموع: 0 درهم</p>
-  <input type="text" id="name" class="checkout-input" placeholder="الاسم الكامل">
-  <input type="email" id="email" class="checkout-input" placeholder="البريد الإلكتروني">
-  <input type="text" id="address" class="checkout-input" placeholder="العنوان">
-  <select id="paymentMethod" class="checkout-input">
+  <input type="text" id="name" placeholder="الاسم الكامل" required>
+  <input type="email" id="email" placeholder="البريد الإلكتروني" required>
+  <input type="text" id="address" placeholder="العنوان" required>
+  <select id="paymentMethod">
     <option value="credit">بطاقة ائتمان</option>
     <option value="paypal">بايبال</option>
     <option value="cash">الدفع عند الاستلام</option>
   </select>
-  <button onclick="confirmOrder()" style="background:var(--secondary);color:var(--white);border:none;padding:10px;border-radius:5px;margin-top:10px;">تأكيد الطلب</button>
+  <button onclick="confirmOrder()">تأكيد الطلب</button>
 </div>
 
-<div class="toast" id="toast">✅ تمت الإضافة إلى العربة</div>
+<div class="toast" id="toast">تمت إضافة المنتج إلى العربة!</div>
 
 <footer>
   <p id="footerText">© 2025 Shoply - جميع الحقوق محفوظة</p>
 </footer>
 
 <script>
-let cart={};
+let cart = {};
 
-function showToast(msg){
+function showToast(message){
   const toast=document.getElementById('toast');
-  toast.textContent=msg;
+  toast.textContent=message;
   toast.style.display='block';
-  setTimeout(()=>toast.style.display='none',2000);
+  setTimeout(()=>{toast.style.display='none';},2000);
 }
 
 function updateCartUI(){
@@ -271,14 +140,14 @@ function updateCartUI(){
     cartItems.appendChild(div);
   }
   document.getElementById('cartTotal').textContent=`المجموع: ${total} درهم`;
-  document.getElementById('cartButton').textContent=`🛒 (${Object.keys(cart).length})`;
+  document.getElementById('cartButton').textContent=`🛒 عربة التسوق (${Object.keys(cart).length})`;
 }
 
 function addToCart(name,price){
-  if(cart[name]) cart[name].qty++; else cart[name]={name,price,qty:1};
+  if(cart[name]) cart[name].qty++; else cart[name]={name:name,price:price,qty:1};
   updateCartUI();
   document.getElementById('cartModal').style.display='block';
-  showToast('✅ تمت إضافة المنتج إلى العربة!');
+  showToast('تمت إضافة المنتج إلى العربة!');
 }
 
 function changeQty(name,delta){
@@ -287,15 +156,15 @@ function changeQty(name,delta){
   updateCartUI();
 }
 
-function removeItem(name){delete cart[name];updateCartUI();}
+function removeItem(name){ delete cart[name]; updateCartUI(); }
 
 document.getElementById('cartButton').addEventListener('click',()=>{
-  const modal=document.getElementById('cartModal');
+  const modal=document.getElementById('cartModal'); 
   modal.style.display=modal.style.display==='block'?'none':'block';
 });
 
 function proceedToCheckout(){
-  if(Object.keys(cart).length===0){alert('العربة فارغة');return;}
+  if(Object.keys(cart).length===0){ alert('العربة فارغة!'); return; }
   document.getElementById('checkoutForm').style.display='block';
   document.getElementById('checkoutItems').innerHTML='';
   let total=0;
@@ -310,7 +179,7 @@ function proceedToCheckout(){
 }
 
 function confirmOrder(){
-  alert('✅ تم تأكيد الطلب! شكراً لتسوقك مع Shoply.');
+  alert('تم تأكيد الطلب! شكراً لتسوقك مع Shoply.');
   cart={};
   updateCartUI();
   document.getElementById('checkoutForm').style.display='none';
@@ -319,26 +188,33 @@ function confirmOrder(){
 
 const translations={
 ar:{home:'الرئيسية',products:'منتجات',offers:'عروض',contact:'اتصل بنا',heroTitle:'مرحبا بكم في Shoply',heroDesc:'أفضل المنتجات الإلكترونية بأسعار رائعة!',footer:'© 2025 Shoply - جميع الحقوق محفوظة'},
-fr:{home:'Accueil',products:'Produits',offers:'Offres',contact:'Contact',heroTitle:'Bienvenue sur Shoply',heroDesc:'Les meilleurs produits électroniques!',footer:'© 2025 Shoply - Tous droits réservés'},
-en:{home:'Home',products:'Products',offers:'Offers',contact:'Contact Us',heroTitle:'Welcome to Shoply',heroDesc:'Best electronics at great prices!',footer:'© 2025 Shoply - All rights reserved'}
+fr:{home:'Accueil',products:'Produits',offers:'Offres',contact:'Contactez-nous',heroTitle:'Bienvenue sur Shoply',heroDesc:'Les meilleurs produits électroniques à des prix incroyables!',footer:'© 2025 Shoply - Tous droits réservés'},
+en:{home:'Home',products:'Products',offers:'Offers',contact:'Contact Us',heroTitle:'Welcome to Shoply',heroDesc:'Best electronic products at amazing prices!',footer:'© 2025 Shoply - All rights reserved'}
 };
 
-document.getElementById('languageSelect').addEventListener('change',function(){
-  let lang=this.value;
+function changeLanguage(lang){
   document.querySelectorAll('nav a').forEach(link=>{
-    link.textContent=translations[lang][link.dataset.key];
+    link.textContent=translations[lang][link.getAttribute('data-key')];
   });
   document.getElementById('heroTitle').textContent=translations[lang].heroTitle;
   document.getElementById('heroDesc').textContent=translations[lang].heroDesc;
   document.getElementById('footerText').textContent=translations[lang].footer;
+  document.querySelectorAll('.product').forEach(prod=>{
+    prod.querySelector('.product-title').textContent = prod.querySelector('.product-title').getAttribute(`data-${lang}`);
+    prod.querySelector('.product-desc').textContent = prod.querySelector('.product-desc').getAttribute(`data-${lang}`);
+  });
+}
+
+document.getElementById('languageSelect').addEventListener('change', function(){
+  changeLanguage(this.value);
 });
 
-document.getElementById('searchInput').addEventListener('input',function(){
-  const q=this.value.toLowerCase();
+document.getElementById('searchInput').addEventListener('input', function(){
+  const query=this.value.toLowerCase();
   document.querySelectorAll('.product').forEach(prod=>{
-    const name=prod.dataset.name.toLowerCase();
+    const name=prod.getAttribute('data-name').toLowerCase();
     const desc=prod.querySelector('.product-desc').textContent.toLowerCase();
-    prod.style.display=(name.includes(q)||desc.includes(q))?'block':'none';
+    prod.style.display = (name.includes(query) || desc.includes(query)) ? 'block' : 'none';
   });
 });
 </script>
